@@ -612,39 +612,41 @@ function cellGeometry(cell,mode) {
 }
 
 function surfaceGeometry(mode) {
-  const cells = [];
-  let minX = Infinity;
+  const gap = 1.1;
 
-  function placeCylinder(cylinder, initialY) {
-    let origin = C(0, initialY);
-
+  function placeCylinder(cylinder) {
+    const cells = [];
+    let origin = C(0, 0);
     for (const cell of cylinder) {
-      const local = cellGeometry(cell, mode);
-
-      const points = local.map(p => add(p, origin));
-
+      const points = cellGeometry(cell, mode).map(p => add(p, origin));
       cells.push({ cell, points });
-
-      for (const p of points) {
-        minX = Math.min(minX, p.re);
-      }
-
-      // The next polygon begins at the current
-      // polygon's bottom-right vertex.
       origin = points[1];
     }
+    return cells;
   }
 
-  placeCylinder(bottom, 0);
-  placeCylinder(top, 2.3);
+  const bottomCells = placeCylinder(bottom);
+  const topCells = placeCylinder(top);
+  const v = mode === 0 ? C(1, 0) : applyA(C(1, 0));
+  const length = Math.hypot(v.re, v.im);
+  const n = C(-v.im / length, v.re / length);
+  const project = p => p.re * n.re + p.im * n.im;
+  const bottomMax = Math.max(...bottomCells.flatMap(item => item.points.map(project)));
+  const topMin = Math.min(...topCells.flatMap(item => item.points.map(project)));
+  const shift = bottomMax - topMin + gap;
 
-  // Align the leftmost vertex of the surface at x = 0.
-  for (const item of cells) {
+  for (const item of topCells) {
     for (const p of item.points) {
-      p.re -= minX;
+      p.re += shift * n.re;
+      p.im += shift * n.im;
     }
   }
 
+  const cells = [...bottomCells, ...topCells];
+  const minX = Math.min(...cells.flatMap(item => item.points.map(p => p.re)));
+  for (const item of cells) {
+    for (const p of item.points) p.re -= minX;
+  }
   return cells;
 }
 
