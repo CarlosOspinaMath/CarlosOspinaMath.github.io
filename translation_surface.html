@@ -224,6 +224,12 @@ window.MathJax = {
 
   <h3>Cohomology class \(\beta\)</h3>
   <div id="betaControls"></div>
+  <label><input type="checkbox" id="lockNorm"> Keep norm constant</label>
+  <div id="normOptions" hidden>
+    <div id="fixedNorm"></div>
+    <label>Root: <select id="rootSign"><option value="1">+ square root</option><option value="-1">− square root</option></select></label>
+  </div>
+  <div id="normWarning" role="alert" style="color:#a32222;font-size:12px;margin-top:8px"></div>
 
   <h3>Presets</h3>
   <div id="presets"></div>
@@ -238,7 +244,7 @@ window.MathJax = {
     Edge labels</label>
 
   <label><input type="checkbox" id="showCells" checked>
-    Cell labels</label>
+    Face labels</label>
 
   <label><input type="checkbox" id="showArrows" checked>
     Arrows</label>
@@ -299,6 +305,50 @@ const defaults = {
 };
 
 let state = {...defaults};
+const betaKeys = ["x1", "x2", "x3", "x4"];
+let lockedNorm = null, dependent = 3, rootSign = 1;
+const r = Math.sqrt(2);
+const H = [[4-2*r,0,2-r,-4+3*r],[0,4-2*r,4-3*r,2-r],
+  [2-r,4-3*r,4-2*r,0],[-4+3*r,2-r,0,4-2*r]].map(row=>row.map(v=>4*v));
+function betaNorm(values=state) {
+  const x=betaKeys.map(k=>values[k]);
+  return Math.sqrt(Math.max(0,x.reduce((sum,v,i)=>sum+v*H[i].reduce((t,h,j)=>t+h*x[j],0),0)));
+}
+function warnNorm(message="") {
+  document.getElementById("normWarning").textContent=message;
+}
+function currentBranch() {
+  return H[dependent].reduce((sum,h,j)=>sum+h*state[betaKeys[j]],0)>=0?1:-1;
+}
+function solveNorm(candidate, sign=rootSign) {
+  const x=betaKeys.map(k=>candidate[k]);
+  x[dependent]=0;
+  const a=H[dependent][dependent];
+  const b=H[dependent].reduce((sum,h,j)=>sum+h*x[j],0);
+  const c=x.reduce((sum,v,i)=>sum+v*H[i].reduce((t,h,j)=>t+h*x[j],0),0);
+  const delta=b*b+a*(lockedNorm*lockedNorm-c);
+  if(delta < -1e-10) { warnNorm("Negative discriminant: Δ = "+delta.toPrecision(5)+". No real solution."); return false; }
+  const value=(-b+sign*Math.sqrt(Math.max(0,delta)))/a;
+  if(Math.abs(value)>2+1e-10) {warnNorm("Selected root is outside [-2, 2].");return false;}
+  candidate[betaKeys[dependent]]=value;
+  warnNorm(); return true;
+}
+function syncNormControls() {
+  const active=lockedNorm!==null;
+  document.getElementById("lockNorm").checked=active;
+  document.getElementById("normOptions").hidden=!active;
+  document.getElementById("fixedNorm").textContent=active?"Fixed norm: "+format(lockedNorm):"";
+  document.getElementById("rootSign").value=String(rootSign);
+  betaKeys.forEach((k,i)=>{
+    const check=document.getElementById(k+"Independent"), slider=document.getElementById(k);
+    check.checked=!active||i!==dependent;
+    check.disabled=!active||i===dependent;
+    slider.disabled=active&&i===dependent;
+    slider.step="any";
+  });
+}
+function unlockNorm() {lockedNorm=null;warnNorm();syncNormControls();}
+
 
 const parameters = [
   ["s", "Area scaling", 0.2, 3, 0.01],
@@ -361,6 +411,14 @@ function makeControls() {
     const output=document.createElement("output");
     output.id=name+"Value";
 
+    if(betaKeys.includes(name)) {
+      const check=document.createElement("input");
+      check.type="checkbox";check.id=name+"Independent";
+      check.title="Uncheck to make this parameter dependent";
+      check.setAttribute("aria-label",name+" independent");
+      check.onchange=()=>{dependent=betaKeys.indexOf(name);rootSign=currentBranch();warnNorm();syncNormControls();syncSliders();render();};
+      lab.append(check);
+    }
     lab.append(span,output);
 
     const slider=document.createElement("input");
@@ -372,7 +430,13 @@ function makeControls() {
     slider.value=state[name];
 
     slider.addEventListener("input",()=>{
-      state[name]=Number(slider.value);
+      const candidate={...state,[name]:Number(slider.value)};
+      if(betaKeys.includes(name)) candidate[name]=Math.round(candidate[name]*100)/100;
+      if(lockedNorm!==null && betaKeys.includes(name)) {
+        if(!solveNorm(candidate)){syncSliders();return;}
+      }
+      state=candidate;
+      syncSliders();
       render();
     });
 
@@ -391,6 +455,7 @@ function makeControls() {
     button.style.margin="3px";
 
     button.onclick=()=>{
+      unlockNorm();
       state={...values};
       syncSliders();
       render();
@@ -612,7 +677,7 @@ function cellGeometry(cell,mode) {
 }
 
 function surfaceGeometry(mode) {
-  const gap = 1.1;
+  const gap = 1.3;
 
   function placeCylinder(cylinder) {
     const cells = [];
@@ -860,7 +925,7 @@ async function drawSurface(id,mode) {
         }
       }
 
-      if (showEdges && mode !== 1 &&(!isInternal || showInternalLabels)) {
+      if (showEdges && (!isInternal || showInternalLabels)) {
         const dx=q.re-p.re,dy=q.im-p.im;
         const len=Math.hypot(dx,dy);
 
@@ -967,7 +1032,7 @@ function updateFormulas() {
 
   const betaLatex=
     `\\operatorname{hol}_{M'}=\\operatorname{hol}_M+\\beta,
-     \\qquad\\beta=${expression}`;
+     \\qquad\\beta=${expression}, \\qquad\\|\\beta\\|=${format(betaNorm())}`;
 
   document.getElementById("betaFormula").textContent=
     `\\(${betaLatex}\\)`;
@@ -1010,6 +1075,16 @@ async function render() {
 
 function initialize() {
   makeControls();
+  syncNormControls();
+  document.getElementById("lockNorm").onchange=e=>{
+    lockedNorm=e.target.checked?betaNorm():null;
+    rootSign=currentBranch();warnNorm();syncNormControls();syncSliders();render();
+  };
+  document.getElementById("rootSign").onchange=e=>{
+    const sign=Number(e.target.value), candidate={...state};
+    if(solveNorm(candidate,sign)){state=candidate;rootSign=sign;syncSliders();render();}
+    syncNormControls();
+  };
 
   MathJax.typesetPromise([
     document.getElementById("matrixControls"),
@@ -1018,12 +1093,14 @@ function initialize() {
   ]);
 
   document.getElementById("reset").onclick=()=>{
+    unlockNorm();
     state={...defaults};
     syncSliders();
     render();
   };
 
   document.getElementById("zeroBeta").onclick=()=>{
+    unlockNorm();
     for(const name of ["x1","x2","x3","x4"])
       state[name]=0;
 
