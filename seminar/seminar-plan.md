@@ -86,11 +86,20 @@ We are reading Dmitry Dolgopyat and Omri Sarig’s *Generic Points on the Stairc
 
 ## News
 
-The meeting time, location, and dates will be announced here. Slides and notes will be added to the schedule as they become available.
+**3 December 2026 — Next meeting:** Thursday at 10:00,
+in room 209 of the Schreiber Building.
+Yonatan will present.
 
-**19 November 2026 — First meeting:** Thursday, 10:00–11:00, in room 209 of the Schreiber Building, Tel Aviv University.
+<details>
+<summary>Past announcements</summary>
 
-**26 November 2026:** Thursday, 9:30–11:00, in room 309 of the Schreiber Building. Note that it is not the same room as the previous week.
+**26 November 2026:** Thursday, 9:30–11:00,
+in room 309 of the Schreiber Building.
+
+**19 November 2026 — First meeting:** Thursday, 10:00–11:00,
+in room 209 of the Schreiber Building, Tel Aviv University.
+
+</details>
 
 ## About the paper
 
