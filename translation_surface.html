@@ -194,7 +194,7 @@ button:hover { background: #edf2fa; }
 .left-column {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0px;
   min-width: 0;
   min-height: 0;
 }
@@ -205,9 +205,13 @@ button:hover { background: #edf2fa; }
   overscroll-behavior-y: contain;
 }
 #normPanel {
-  flex: 0 0 auto;
-  max-height: 50%;
+  fflex: 0 0 auto;
+  height: 55%;
+  min-height: 0;
+  max-height: none;
+  box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   margin: 0;
   padding: 10px;
 }
@@ -249,6 +253,41 @@ header {
 
 .layout.sidebar-collapsed > .left-column {
   display: none;
+}
+
+.panel-resizer {
+  flex: 0 0 12px;
+  cursor: row-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-resizer::after {
+  content: "";
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: #b0b8c2;
+}
+
+.panel-resizer:hover::after {
+  background: #52677e;
+}
+
+.panel-resizer[hidden] {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .panel-resizer {
+    display: none;
+  }
+
+  #normPanel {
+    height: auto !important;
+  }
 }
 </style>
 
@@ -324,8 +363,9 @@ window.MathJax = {
   <label><input type="checkbox" id="showInternalLabels">
     Internal edge labels</label>
   <label><input type="checkbox" id="showNormLevel" checked> Show norm level set</label>
-</div>
+  </div>
 </aside>
+<div id="panelResizer" class="panel-resizer"></div>
   <section class="panel" id="normPanel">
     <h2>Angular coordinates of \(\beta\)</h2>
     <div id="angularControls"></div>
@@ -1227,8 +1267,51 @@ function initializeSidebarToggle() {
   });
 }
 
+function initializePanelResizer() {
+  const resizer = document.getElementById("panelResizer");
+  const panel = document.getElementById("normPanel");
+  const column = document.querySelector(".left-column");
+
+  let startY;
+  let startHeight;
+
+  resizer.addEventListener("pointerdown", e => {
+    startY = e.clientY;
+    startHeight = panel.getBoundingClientRect().height;
+
+    resizer.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  resizer.addEventListener("pointermove", e => {
+    if (!resizer.hasPointerCapture(e.pointerId)) return;
+
+    const available =
+      column.clientHeight - resizer.offsetHeight;
+
+    if (available <= 0) return;
+
+    const minHeight = Math.min(60, available / 2);
+
+    const height = Math.max(
+      minHeight,
+      Math.min(
+        available - minHeight,
+        startHeight + startY - e.clientY
+      )
+    );
+
+    panel.style.height = `${100 * height / column.clientHeight}%`;
+  });
+
+  resizer.addEventListener("dblclick", () => {
+    panel.style.height = "55%";
+  });
+}
+
 function initialize() {
   initializeSidebarToggle();
+  initializePanelResizer();
   makeControls();
   document.getElementById("showNormLevel").onchange=e=>{
     if(!e.target.checked) { unlockNorm(); syncAngularControls(); }
