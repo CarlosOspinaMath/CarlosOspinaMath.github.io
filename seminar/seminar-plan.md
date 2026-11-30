@@ -78,11 +78,6 @@ We are reading Dmitry Dolgopyat and Omri Sarig’s *Generic Points on the Stairc
 
 **Paper:** <a href="https://arxiv.org/abs/2609.33590v1" target="_blank" rel="noopener noreferrer">arXiv:2609.33590v1</a>, 27 September 2026.
 
-**Format:** weekly meetings of approximately 90 minutes, with a 60-minute introductory meeting. The proposed program has 14 meetings and may be adjusted as we progress.
-
-**Time and location:** to be announced.
-
-**Background:** familiarity with graduate-level ergodic theory. We will develop continued fraction expansions, translation surface, and probability tools as needed.
 
 ## News
 
