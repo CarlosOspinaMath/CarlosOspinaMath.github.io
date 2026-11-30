@@ -91,14 +91,18 @@ in room 209 of the Schreiber Building.
 Yonatan will present.
 
 <details>
-<summary>Past announcements</summary>
+  <summary>Past announcements</summary>
 
-**26 November 2026:** Thursday, 9:30–11:00,
-in room 309 of the Schreiber Building.
+  <p>
+    <strong>26 November 2026:</strong> Thursday, 9:30–11:00,
+    in room 309 of the Schreiber Building.
+  </p>
 
-**19 November 2026 — First meeting:** Thursday, 10:00–11:00,
-in room 209 of the Schreiber Building, Tel Aviv University.
-
+  <p>
+    <strong>19 November 2026 — First meeting:</strong>
+    Thursday, 10:00–11:00, in room 209 of the Schreiber Building,
+    Tel Aviv University.
+  </p>
 </details>
 
 ## About the paper
