@@ -129,8 +129,8 @@ Unassigned speakers are marked “TBA”; a dash in the materials column means t
 | 3 | Renormalization | §§2–4.2, pp. 27–36; Appendix A for even continued fractions; Appendix B for the denseness estimates used in §4 | Yonatan | <a href="/seminar/RCFE_ECFE_and_fundamental_domain.pdf" target="_blank" rel="noopener noreferrer">Slides</a> |
 | 4 | The renormalized stair coordinate of the origin | §4.3; statement of the twist formula from Appendix C, pp. 151–160 | Carlos | — |
 | 5 | Symbolic coding and jump functions | §§5–6, pp. 36–44 | Carlos | — |
-| 6 | The inhomogeneous Markov chain | §7, pp. 44–49; Appendix D setup | TBA | — |
-| 7 | Irreducibility, drift, and variance | §8, pp. 49–56; relevant Appendix D statements | TBA | — |
+| 6 | The inhomogeneous Markov chain | §7, pp. 44–49; Appendix D setup | Yuxin | — |
+| 7 | Irreducibility, drift, and variance | §8, pp. 49–56; relevant Appendix D statements | Chen | — |
 | 8 | From the chain back to orbit segments | §9, pp. 56–61; §1.6.2 | TBA | — |
 | 9 | Temporal CLT and explicit centering: Theorems 1.35, 1.9, and 1.10 | §10.1, pp. 61–64; Theorem D.7; selected Appendix C arguments | TBA | — |
 | 10 | Temporal local limit theorem: Theorems 1.36 and 1.13 | §10.2, pp. 64–67; Theorem D.21 | TBA | — |
