@@ -81,12 +81,15 @@ We are reading Dmitry Dolgopyat and Omri Sarig’s *Generic Points on the Stairc
 
 ## News
 
-**3 December 2026 — Next meeting:** Thursday at 10:00,
-in room 209 of the Schreiber Building.
-Yonatan will present.
+**10 December 2026 - Next meeting:** Thursday at 10:00, in room 209 of the Schreiber Building.
 
 <details>
   <summary>Past announcements</summary>
+
+  <p>
+    <strong>3 December 2026:</strong> Thursday, 9:30–11:00,
+    in room 209 of the Schreiber Building. Yonatan will present.
+  </p>
 
   <p>
     <strong>26 November 2026:</strong> Thursday, 9:30–11:00,
