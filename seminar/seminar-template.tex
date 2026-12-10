@@ -1,0 +1,244 @@
+% Reading seminar: Dolgopyat--Sarig
+% Copy this file into Overleaf as main.tex and compile with pdfLaTeX.
+% Replace the title information and example frames with your presentation.
+% All examples are self-contained: no additional files are needed.
+
+\documentclass[11pt]{beamer}
+
+% --------------------
+% Theme
+% --------------------
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% --------------------
+% Packages
+% --------------------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools,bm}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% Beamer already defines theorem, lemma, corollary, definition,
+% example, and proof environments. Do not redefine them.
+\newtheorem{proposition}{Proposition}
+\newtheorem{blackbox}{Black Box}
+
+% --------------------
+% Mathematical notation
+% Keep only the commands you need.
+% --------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+% Appendix C coordinate notation
+\newcommand{\HH}[3]{\left(#1,#2,#3\right)_H}
+\newcommand{\VV}[3]{\left(#1,#2,#3\right)_V}
+\newcommand{\res}[2]{\left\{#1\right\}_{(0,#2]}}
+\newcommand{\vbeta}[1]{\binom{#1}{1}}
+
+% Source note at the bottom of a frame:
+% \src{Dolgopyat--Sarig, Lemma 2.3, p.~28.}
+\newcommand{\src}[1]{\par\smallskip{\scriptsize\color{gray}#1}}
+
+% Optional diagram colors and styles
+\definecolor{stableblue}{HTML}{2478B4}
+\definecolor{unstableorange}{HTML}{D66A28}
+\definecolor{c00}{HTML}{2478B4}
+\definecolor{c01}{HTML}{91C8E4}
+\definecolor{c10}{HTML}{D66A28}
+\definecolor{c11}{HTML}{F2B880}
+\tikzset{
+  edge/.style={thick},
+  ray/.style={very thick,-{Stealth[length=2mm]},red!75!black},
+  pt/.style={circle,fill=black,inner sep=1.7pt}
+}
+
+% --------------------
+% Edit these fields
+% --------------------
+\title[Short talk title]{Title of your presentation}
+\subtitle{Sections or results covered}
+\author{Your name}
+\institute{Reading seminar on Dolgopyat--Sarig\\Tel Aviv University}
+\date{Date of the meeting}
+
+% Speaker notes stay hidden in the projected PDF.
+% Add notes inside a frame using \note{...}.
+% To print notes beside the slides instead, replace the next line with:
+% \setbeameroption{show notes on second screen=right}
+\setbeameroption{hide notes}
+
+\begin{document}
+
+% --------------------
+% Title slide: does not count toward slide numbers
+% --------------------
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+% --------------------
+% Example 1: opening slide
+% --------------------
+\begin{frame}{The question and the goal}
+  \begin{itemize}
+    \item What question does this part of the paper address?
+    \item Which definitions and previous results will we use?
+    \item What is the main result of this talk?
+  \end{itemize}
+
+  \begin{block}{Goal}
+    Explain the conclusion we want to establish and its role in the paper.
+  \end{block}
+
+  \note{Optional private reminders for the speaker.}
+\end{frame}
+
+% --------------------
+% Example 2: definitions and equations
+% --------------------
+\begin{frame}{Notation and definitions}
+  \begin{definition}[Name of the definition]
+    Introduce the objects and assumptions needed for the statement.
+  \end{definition}
+
+  % Example notation: replace with your own definitions.
+  For $\alpha\in\R\setminus\Q$ and an interval $I\subset[0,1)$, write
+  \[
+    D_N(\alpha,I)
+    =\sum_{j=0}^{N-1}
+      \bigl(\ind_I(\{j\alpha\})-|I|\bigr).
+  \]
+
+  \src{Dolgopyat--Sarig, \S1.1, p.~4.}
+\end{frame}
+
+% --------------------
+% Example 3: a named result
+% Use a block to reproduce the paper's numbering exactly.
+% --------------------
+\begin{frame}{The main statement}
+  \begin{block}{Theorem / Proposition / Lemma [paper number]}
+    State the hypotheses and conclusion here.
+  \end{block}
+
+  \medskip
+  Explain what the statement means and why it is useful.
+
+  \src{Add the section and printed page number here.}
+\end{frame}
+
+% --------------------
+% Example 4: proof steps and aligned equations
+% --------------------
+\begin{frame}{Proof strategy}
+  \begin{enumerate}
+    \item Reduce the problem to the relevant construction.
+    \item Apply the key lemma, checking its hypotheses.
+    \item Deduce the desired conclusion.
+  \end{enumerate}
+
+  % Replace this illustrative calculation with your argument.
+  \[
+    \begin{aligned}
+      D_N(\alpha,I)
+        &=\sum_{j=0}^{N-1}\ind_I(\{j\alpha\})-N|I|,\\[1ex]
+      \frac{D_N(\alpha,I)}{N}
+        &=\frac1N\sum_{j=0}^{N-1}\ind_I(\{j\alpha\})-|I|.
+    \end{aligned}
+  \]
+\end{frame}
+
+% --------------------
+% Example 5: diagram beside text
+% --------------------
+\begin{frame}{A picture and its interpretation}
+  \begin{columns}[c]
+    \column{.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=1.3]
+        \fill[gray!18] (1,0) rectangle (2,2);
+        \draw[edge] (0,0) rectangle (2,1);
+        \draw[edge] (1,1) rectangle (3,2);
+        \draw[dashed,thick] (1,0) rectangle (2,2);
+        \node at (.5,.5) {$R_0$};
+        \node at (2.5,1.5) {$R_1$};
+        \node[above] at (1.5,2.05) {$V_0$};
+        \node[pt] at (1.4,.45) {};
+      \end{tikzpicture}
+
+    \column{.48\textwidth}
+      The shaded vertical rectangle meets two horizontal rectangles.
+      For the marked point,
+      \[
+        \HH{1.4}{.45}{0}
+        =\VV{.4}{.45}{0}.
+      \]
+      Explain the features of the diagram used in the argument.
+  \end{columns}
+
+  \src{Dolgopyat--Sarig, Appendix C, p.~152.}
+\end{frame}
+
+% --------------------
+% To insert an external picture or PDF, upload it to Overleaf
+% and uncomment this frame. Replace figure.pdf with its filename.
+% --------------------
+% \begin{frame}{Title of the figure}
+%   \centering
+%   \includegraphics[
+%     width=\textwidth,
+%     height=.72\textheight,
+%     keepaspectratio
+%   ]{figure.pdf}
+%   \src{Source or explanation of the figure.}
+% \end{frame}
+
+% --------------------
+% Closing slide
+% --------------------
+\begin{frame}{Conclusion and next steps}
+  \begin{itemize}
+    \item State the result established in this talk.
+    \item Identify what the next presentation will use.
+    \item Record any questions or details left open.
+  \end{itemize}
+\end{frame}
+
+% --------------------
+% References slide
+% --------------------
+\begin{frame}{References}
+  Dmitry Dolgopyat and Omri Sarig,
+  \emph{Generic Points on the Staircase and Irregularities
+  in Uniform Distribution}.
+
+  \medskip
+  \href{https://arxiv.org/abs/2609.33590v1}{arXiv:2609.33590v1}.
+
+  \medskip
+  % Add any other references used in your talk.
+\end{frame}
+
+% Optional backup slides:
+% \appendix
+% \begin{frame}{Additional details}
+%   Place supplementary calculations here.
+% \end{frame}
+
+\end{document}
