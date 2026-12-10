@@ -148,11 +148,11 @@ For meeting 11, we use Proposition 11.7 without covering its full proof in §§1
 
 Meeting 13 may be split into two sessions: one on the necessary condition for genericity (§12.2), and one on the arithmetic consequences (§12.3).
 
-## Presentation template
+### Presentation template
 
 You are welcome to use this <a href="/seminar/seminar-template.tex" target="_blank" rel="noopener noreferrer">LaTeX Beamer template</a>
 for presentations.
-<a href="/seminar/seminar-template.pdf" target="_blank" rel="noopener noreferrer">PDF preview</a>.
+<a href="/seminar/seminar-template.pdf" target="_blank" rel="noopener noreferrer">[PDF preview]</a>
 
 ## Reading and participation
 
