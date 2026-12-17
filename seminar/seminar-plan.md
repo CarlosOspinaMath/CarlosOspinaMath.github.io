@@ -142,11 +142,11 @@ Unassigned speakers are marked “TBA”; a dash in the materials column means t
 | 3 | Renormalization | §§2–4.2, pp. 27–36; Appendix A for even continued fractions; Appendix B for the denseness estimates used in §4 | Yonatan | <a href="/seminar/RCFE_ECFE_and_fundamental_domain.pdf" target="_blank" rel="noopener noreferrer">Slides</a> |
 | 4 | The renormalized stair coordinate of the origin | §4.3; statement of the twist formula from Appendix C, pp. 151–160 | Carlos | <a href="/seminar/twists_on_the_staircase.pdf" target="_blank" rel="noopener noreferrer">Slides</a> |
 | 5 | Symbolic coding and jump functions | §§5–6, pp. 36–44 | Carlos | <a href="/seminar/markov-partitions-and-jump-functions.pdf" target="_blank" rel="noopener noreferrer">Slides</a> <br> <a href="https://utah.zoom.us/j/81231496451" target="_blank" rel="noopener noreferrer">Zoom meeting</a> |
-| 6 | The inhomogeneous Markov chain | §7, pp. 44–49; Appendix D setup | Yuxin | — |
+| 6 | The inhomogeneous Markov chain | §7, pp. 44–49; Appendix D setup | Chen | — |
 | 7 | Irreducibility, drift, and variance | §8, pp. 49–56; relevant Appendix D statements | Chen | — |
-| 8 | From the chain back to orbit segments | §9, pp. 56–61; §1.6.2 | TBA | — |
-| 9 | Temporal CLT and explicit centering: Theorems 1.35, 1.9, and 1.10 | §10.1, pp. 61–64; Theorem D.7; selected Appendix C arguments | TBA | — |
-| 10 | Temporal local limit theorem: Theorems 1.36 and 1.13 | §10.2, pp. 64–67; Theorem D.21 | TBA | — |
+| 8 | From the chain back to orbit segments | §9, pp. 56–61; §1.6.2 | Roey | — |
+| 9 | Temporal CLT and explicit centering: Theorems 1.35, 1.9, and 1.10 | §10.1, pp. 61–64; Theorem D.7; selected Appendix C arguments | Yonatan | — |
+| 10 | Temporal local limit theorem: Theorems 1.36 and 1.13 | §10.2, pp. 64–67; Theorem D.21 | Carlos | — |
 | 11 | Change of measure and pressure | §§11.1–11.3, pp. 68–70; statement and role of Proposition 11.7 | TBA | — |
 | 12 | Sufficient condition for genericity | §12.1, pp. 83–91 | TBA | — |
 | 13 | Necessary condition and arithmetic consequences: Theorems 1.20, 1.25, 1.2, and 1.3 | §§12.2–12.3, pp. 91–106 | TBA | — |
