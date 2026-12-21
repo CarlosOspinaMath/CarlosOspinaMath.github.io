@@ -139,6 +139,7 @@ button:hover { background: #edf2fa; }
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 .caption { color: #7b8490; font-size: 12px; }
 #error {
@@ -205,7 +206,7 @@ button:hover { background: #edf2fa; }
   overscroll-behavior-y: contain;
 }
 #normPanel {
-  fflex: 0 0 auto;
+  flex: 0 0 auto;
   height: 55%;
   min-height: 0;
   max-height: none;
@@ -889,7 +890,7 @@ async function mathSVG(latex) {
   return mathCache.get(latex).cloneNode(true);
 }
 
-async function drawMathLabel(svg,x,y,latex,size=13,color="#26364a") {
+async function drawMathLabel(svg,x,y,latex,size=13,color="#26364a",background=false) {
   const math=await mathSVG(latex);
 
   const viewBox=math.getAttribute("viewBox");
@@ -907,6 +908,19 @@ async function drawMathLabel(svg,x,y,latex,size=13,color="#26364a") {
   math.setAttribute("width",width);
   math.setAttribute("height",height);
   math.style.color=color;
+
+  if (background) {
+    const padding = 3;
+    svg.appendChild(svgEl("rect", {
+      x: x - width/2 - padding,
+      y: y - height/2 - padding,
+      width: width + 2*padding,
+      height: height + 2*padding,
+      fill: "white",
+      "fill-opacity": 0.85,
+      stroke: "none"
+    }));
+  }
 
   svg.appendChild(math);
 }
@@ -1011,6 +1025,7 @@ async function drawSurface(id,mode) {
   const showInternalEdges=document.getElementById("showInternalEdges").checked;
   const showInternalLabels=document.getElementById("showInternalLabels").checked;
 
+
   for(const {cell,points} of data) {
     const P=points.slice(0,4);
     const edges=[
@@ -1035,6 +1050,8 @@ async function drawSurface(id,mode) {
 
     // Skip hidden internal edges, including their arrows and labels.
     if (isInternal && !showInternalEdges) continue;
+    // Draw each shared internal edge only once.
+    if (isInternal && j === 3) continue;
 
     svg.appendChild(svgEl("line", {
       x1, y1, x2, y2,
@@ -1073,14 +1090,16 @@ async function drawSurface(id,mode) {
           const nx=orientation*dy/len;
           const ny=-orientation*dx/len;
 
+          const offset = isInternal ? 0 : 0.35;
+          
           const midpoint=C(
-            (p.re+q.re)/2+0.35*nx,
-            (p.im+q.im)/2+0.35*ny
+            (p.re+q.re)/2+offset*nx,
+            (p.im+q.im)/2+offset*ny
           );
 
           await drawMathLabel(
             svg,X(midpoint),Y(midpoint),
-            edgeLabel(edges[j]),12
+            edgeLabel(edges[j]),12,"#26364a",isInternal
           );
         }
       }
