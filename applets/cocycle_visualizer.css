@@ -1,0 +1,59 @@
+/* Cocycle visualizer: data table and signed areas. */
+#cocycleDescription {
+  text-align: center;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #e1e5eb;
+  text-align: center;
+  white-space: nowrap;
+}
+
+th {
+  background: #f5f6f8;
+  font-weight: normal;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statistic {
+  padding: 12px;
+  background: #f5f6f8;
+  border-radius: 4px;
+  line-height: 1.7;
+}
+
+#areaSum,
+#totalArea {
+  font-size: inherit;
+  font-weight: normal;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+.area-formula {
+  margin-top: 16px;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  font-size: inherit;
+  overflow-x: auto;
+}
+
+@media (max-width: 800px) { .statistics { grid-template-columns: 1fr; } }
