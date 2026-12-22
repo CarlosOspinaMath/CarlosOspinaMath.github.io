@@ -72,7 +72,7 @@ function formatComplex(z) {
 
 const defaults = {
 
-  m: 1,
+  m: 4,
 
   a: -1,
   b: 0,
