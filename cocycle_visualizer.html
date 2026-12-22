@@ -252,7 +252,7 @@ th {
   line-height: 1.7;
 }
 
-#areaDifference,
+#areaSum,
 #totalArea {
   font-size: inherit;
   font-weight: normal;
@@ -369,16 +369,16 @@ th {
   <!-- Complex coefficients -->
 
   <h3>
-    \(x_1=a+bi\)
+    \(z_1=a+bi\)
   </h3>
 
-  <div id="x1Controls"></div>
+  <div id="z1Controls"></div>
 
   <h3>
-    \(x_2=c+di\)
+    \(z_2=c+di\)
   </h3>
 
-  <div id="x2Controls"></div>
+  <div id="z2Controls"></div>
 
 
   <!-- Preset cocycles -->
@@ -396,7 +396,7 @@ th {
     </button>
 
     <button id="preset3">
-      \(\omega_1+i\omega_2\)
+      \(-\omega_1-i\omega_2\)
     </button>
 
     <button id="presetZero">
@@ -412,7 +412,7 @@ th {
 
   <!-- Magnification -->
 
-  <h3>Magnification</h3>
+  <h2>  </h2>
 
   <div class="parameter">
 
@@ -554,61 +554,64 @@ th {
 </section>
 
 
-<!-- Geometric quantities: traversal signed areas, oriented sum, and total area -->
+<!-- Areas: oriented face areas, their sum, and total area -->
 <section class="panel">
-  <h2>Geometric quantities</h2>
-  <div class="statistics">
-    <div class="statistic">
-      <strong>\(B_1^1\): \(A_1\)</strong>
-      <div id="area1"></div>
-    </div>
-    <div class="statistic">
-      <strong>\(B_1^2\): \(A_2\)</strong>
-      <div id="area2"></div>
-    </div>
-    <div class="statistic">
+  <h2>Areas</h2>
 
-  <strong>Area of the two polygons</strong>
+<div class="statistics">
 
-  <div>
-    \(A_1-A_2\)
+  <div class="statistic">
+    \(\operatorname{Signed \ Area}(B_1^1)=\)
+    <span id="area1"></span>
   </div>
 
-  <div id="areaDifference"></div>
+  <div class="statistic">
+    \(\operatorname{Signed \ Area}(B_1^2)=\)
+    <span id="area2"></span>
+  </div>
+
+  <div class="statistic">
+    \(\operatorname{Signed \ Area}(B_1^1+B_1^2)=\)
+    <span id="areaSum"></span>
+  </div>
+
+  <div class="statistic">
+    \(\operatorname{Signed \ Area}(M)=\)
+    <span id="totalArea"></span>
+  </div>
 
 </div>
-
-<div class="statistic">
-
-  <strong>Total area</strong>
-
-  <div>
-    \(8(A_1-A_2)\)
-  </div>
-
-  <div id="totalArea"></div>
-
-</div>
-  </div>
 
 <div class="area-formula">
-  <p class="caption">The signed areas A₁ and A₂ use the traversal orientations.
-    The faces have opposite combinatorial orientations, so their oriented
-    combined area is A₁ − A₂.</p>
-
+  <p class="caption">Signed areas use the orientation of the surface.
+    The second polygon's traversal orientation is reversed for its signed area.</p>
   \[
   \begin{aligned}
-  &\operatorname{Area}(B_1^1+B_1^2)\\[4pt]
+  &\operatorname{Signed\ Area}(B_1^1)\\
   &=\frac12\operatorname{Im}\Big(
-    \overline{\omega(e_1^2)}\omega(e_1^3)
-    +\overline{\omega(e_1^4)}\omega(e_1^1)\\
-  &\qquad\qquad
-    +\overline{\omega(e_r^2)}\omega(e_1^1)
-    +\overline{\omega(e_{r^7}^4)}\omega(e_{r^2}^3)
-  \Big).
+  \omega(e_1^3)\overline{\omega(e_1^2)}
+  +\omega(e_1^1)\overline{\omega(e_1^4)}\Big).
   \end{aligned}
   \]
-
+  \[
+  \begin{aligned}
+  &\operatorname{Signed\ Area}(B_1^2)\\
+  &=\frac12\operatorname{Im}\Big(
+  \omega(e_1^1)\overline{\omega(e_r^2)}
+  +\omega(e_{r^2}^3)\overline{\omega(e_{r^7}^4)}\Big).
+  \end{aligned}
+  \]
+  \[
+  \begin{aligned}
+  &\operatorname{Signed\ Area}(B_1^1+B_1^2)\\
+  &=\frac12\operatorname{Im}\Big(
+  \omega(e_1^3)\overline{\omega(e_1^2)}
+  +\omega(e_1^1)\overline{\omega(e_1^4)}\\
+  &\qquad\qquad
+  +\omega(e_1^1)\overline{\omega(e_r^2)}
+  +\omega(e_{r^2}^3)\overline{\omega(e_{r^7}^4)}\Big).
+  \end{aligned}
+  \]
 </div>
 
 </section>
@@ -721,8 +724,8 @@ function format(x, digits = 4) {
 
 function formatComplex(z) {
 
-  const re = Math.abs(z.re) < 1e-10 ? 0 : z.re;
-  const im = Math.abs(z.im) < 1e-10 ? 0 : z.im;
+  const re = Number(format(z.re));
+  const im = Number(format(z.im));
 
   if (im === 0) {
 
@@ -755,8 +758,8 @@ function formatComplex(z) {
 
    lambda = exp(m*pi*i/4)
 
-   x1 = a + bi
-   x2 = c + di
+   z1 = a + bi
+   z2 = c + di
    ========================================================= */
 
 const defaults = {
@@ -786,13 +789,13 @@ function getLambda() {
 
 }
 
-function getX1() {
+function getZ1() {
 
   return C(state.a, state.b);
 
 }
 
-function getX2() {
+function getZ2() {
 
   return C(state.c, state.d);
 
@@ -909,7 +912,7 @@ function getBasis(lambda) {
 /* =========================================================
    16. COMPLEX LINEAR COMBINATION
 
-   omega = x1*omega1 + x2*omega2
+   omega = z1*omega1 + z2*omega2
 
    Multiplication of the coefficients is complex
    multiplication, not componentwise multiplication.
@@ -919,17 +922,17 @@ function getCocycle(lambda) {
 
   const {omega1, omega2} = getBasis(lambda);
 
-  const x1 = getX1();
+  const z1 = getZ1();
 
-  const x2 = getX2();
+  const z2 = getZ2();
 
   return omega1.map((value, j) =>
 
     add(
 
-      mul(x1, value),
+      mul(z1, value),
 
-      mul(x2, omega2[j])
+      mul(z2, omega2[j])
 
     )
 
@@ -987,7 +990,7 @@ function edgeValue(omega, lambda, e) {
 
    Both paths start at zero.
 
-   Both paths have their final nonzero vertex at -x1.
+   Both paths have their final nonzero vertex at -z1.
    Consequently, the closing edge is shared.
    ========================================================= */
 
@@ -1011,7 +1014,7 @@ const faces = [
 
     ],
 
-    markers: ["square", "star", "triangle", "circle"],
+    markers: ["triangle", "circle", "square", "star"],
   },
 
   {
@@ -1032,7 +1035,7 @@ const faces = [
 
     ],
 
-    markers: ["square", "triangle", "star", "circle"],
+    markers: ["triangle", "circle", "square", "star"],
   }
 
 ];
@@ -1358,78 +1361,50 @@ function drawArrow(
 
 function drawMarker(svg, x, y, style) {
 
-  const size = 5;
-  const fill = "#26364a";
-
-  // Circular marker.
+  const r = 3.2;
 
   if (style === "circle") {
-
     svg.appendChild(svgEl("circle", {
       cx: x,
       cy: y,
-      r: size,
-      fill
+      r,
+      fill: "#202632"
     }));
-
+    return;
   }
 
-  // Square marker.
-
-  else if (style === "square") {
-
+  if (style === "square") {
     svg.appendChild(svgEl("rect", {
-      x: x-size,
-      y: y-size,
-      width: 2*size,
-      height: 2*size,
-      fill
+      x: x-r,
+      y: y-r,
+      width: 2*r,
+      height: 2*r,
+      fill: "#202632"
     }));
+    return;
+  }
+
+  const points = [];
+  const n = style === "triangle" ? 3 : 10;
+
+  for (let i = 0; i < n; i++) {
+
+    const angle = -Math.PI/2 + 2*Math.PI*i/n;
+
+    const rr = style === "star"
+      ? (i%2 === 0 ? 5 : 2.3)
+      : 4.5;
+
+    points.push(
+      `${x+rr*Math.cos(angle)},${y+rr*Math.sin(angle)}`
+    );
 
   }
 
-  // Downward-pointing triangular marker.
-
-  else if (style === "triangle") {
-
-    svg.appendChild(svgEl("polygon", {
-      points: [
-        `${x-size},${y-size}`,
-        `${x+size},${y-size}`,
-        `${x},${y+size}`
-      ].join(" "),
-      fill
-    }));
-
-  }
-
-  // Five-pointed star marker.
-
-  else if (style === "star") {
-
-    const points = [];
-
-    for (let j = 0; j < 10; j++) {
-
-      const angle = -Math.PI/2 + j*Math.PI/5;
-
-      const radius = j%2 === 0
-        ? size*1.3
-        : size*0.55;
-
-      points.push(
-        `${x+radius*Math.cos(angle)},` +
-        `${y+radius*Math.sin(angle)}`
-      );
-
-    }
-
-    svg.appendChild(svgEl("polygon", {
-      points: points.join(" "),
-      fill
-    }));
-
-  }
+  svg.appendChild(svgEl("polygon", {
+    points: points.join(" "),
+    fill: "#202632"
+  }));
 
 }
 
@@ -2118,7 +2093,11 @@ async function updateTable(lambda, omega, version) {
 
       const td = document.createElement("td");
 
-      td.textContent = value;
+      const valueMath = await MathJax.tex2svgPromise(
+        value.replaceAll("−", "-"), {display: false}
+      );
+      if (version !== renderVersion) return;
+      td.appendChild(valueMath);
 
       row.appendChild(td);
 
@@ -2147,21 +2126,24 @@ function updateStatistics(lambda, omega) {
 
   // Use the same signed-area function as the drawing routine.
   const area1 = signedArea(geometry[0].vectors, 0);
-  const area2 = signedArea(geometry[1].vectors, 1);
+  const area2 = -signedArea(geometry[1].vectors, 1);
 
-  // Subtract the traversal area of the second face.
+  // Add the two areas in the surface orientation.
   // This is exactly the displayed four-term all-plus formula.
-  const areaDifference = area1 - area2;
-  const totalArea = 8*areaDifference;
+  const areaSum = area1 + area2;
+  const totalArea = 8*areaSum;
 
   document.getElementById("area1").textContent =
-    `Signed area: ${format(area1)}`;
-  document.getElementById("area2").textContent =
-    `Signed area: ${format(area2)}`;
-  document.getElementById("areaDifference").textContent =
-    format(areaDifference);
-  document.getElementById("totalArea").textContent =
-    format(totalArea);
+  format(area1);
+
+document.getElementById("area2").textContent =
+  format(area2);
+
+document.getElementById("areaSum").textContent =
+  format(areaSum);
+
+document.getElementById("totalArea").textContent =
+  format(totalArea);
 }
 
 
@@ -2179,15 +2161,16 @@ async function updateDescription(version) {
 
     `\\lambda=${lambdaLabels[state.m]},\\qquad` +
 
-    `\\omega=(${formatComplex(getX1()).replaceAll("−","-")})` +
+    `\\omega=(${formatComplex(getZ1()).replaceAll("−","-")})` +
 
     `\\omega_1+` +
 
-    `(${formatComplex(getX2()).replaceAll("−","-")})` +
+    `(${formatComplex(getZ2()).replaceAll("−","-")})` +
 
     `\\omega_2`;
 
-  const math = await mathSVG(latex);
+  const wrapper = await MathJax.tex2svgPromise(latex, {display: false});
+  const math = wrapper.querySelector("svg");
 
   math.style.maxWidth = "100%";
 
@@ -2271,13 +2254,13 @@ function scheduleRender() {
 
 const parameters = [
 
-  ["a", "Re(x₁)", "x1Controls"],
+  ["a", "\\(\\Re(z_1)\\)", "z1Controls"],
 
-  ["b", "Im(x₁)", "x1Controls"],
+  ["b", "\\(\\Im(z_1)\\)", "z1Controls"],
 
-  ["c", "Re(x₂)", "x2Controls"],
+  ["c", "\\(\\Re(z_2)\\)", "z2Controls"],
 
-  ["d", "Im(x₂)", "x2Controls"]
+  ["d", "\\(\\Im(z_2)\\)", "z2Controls"]
 
 ];
 
@@ -2496,13 +2479,13 @@ function initializeEvents() {
     });
 
 
-  // Preset: omega1 + i*omega2.
+  // Preset: -omega1 - i*omega2.
 
   document.getElementById("preset3")
 
     .addEventListener("click", () => {
 
-      setCoefficients(1, 0, 0, 1);
+      setCoefficients(-1, 0, 0, -1);
 
     });
 
@@ -2579,6 +2562,11 @@ window.addEventListener("load", async () => {
   await MathJax.startup.promise;
 
   initializeParameters();
+
+  await MathJax.typesetPromise([
+    document.getElementById("z1Controls"),
+    document.getElementById("z2Controls")
+  ]);
 
   initializeEvents();
 

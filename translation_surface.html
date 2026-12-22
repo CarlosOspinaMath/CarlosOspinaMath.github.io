@@ -334,7 +334,14 @@ window.MathJax = {
   <h3>Matrix \( A = s R_{\theta} U_u g_t \)</h3>
   <div id="matrixControls"></div>
 
-  <h3>Cartesian coordinates of \(\beta\)</h3>
+  <h3>
+  \(
+  \begin{aligned}
+  \beta ={}& x_1\Re(\omega_1) + x_2\Im(\omega_1)\\
+           &+ x_3\Re(\omega_2) + x_4\Im(\omega_2)
+  \end{aligned}
+  \)
+</h3>
   <div id="betaControls"></div>
 
   <h3>Presets</h3>
@@ -500,10 +507,10 @@ const parameters = [
   ["theta", "Rotation \\(\\theta = r\\pi\\)", -1, 1, 0.01],
   ["u", "Horocycle flow", -2, 2, 0.01],
   ["t", "Geodesic flow", -1.5, 1.5, 0.01],
-  ["x1", "\\(x_1\\,\\Re(\\omega_1)\\)", -2, 2, 0.01],
-  ["x2", "\\(x_2\\,\\Im(\\omega_1)\\)", -2, 2, 0.01],
-  ["x3", "\\(x_3\\,\\Re(\\omega_2)\\)", -2, 2, 0.01],
-  ["x4", "\\(x_4\\,\\Im(\\omega_2)\\)", -2, 2, 0.01]
+  ["x1", "\\(x_1\\\)", -2, 2, 0.01],
+  ["x2", "\\(x_2\\)", -2, 2, 0.01],
+  ["x3", "\\(x_3\\)", -2, 2, 0.01],
+  ["x4", "\\(x_4\\)", -2, 2, 0.01]
 ];
 
 const presets = {
