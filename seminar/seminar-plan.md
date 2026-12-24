@@ -81,16 +81,17 @@ We are reading Dmitry Dolgopyat and Omri Sarig’s *Generic Points on the Stairc
 
 ## News
 
-**17 December 2026 — Next meeting:** Thursday at 10:00,
+**31 December 2026— Next meeting:** Thursday at 10:00,
 in room 209 of the Schreiber Building.
 
-**24 December 2026 — Tentative meeting:** We will meet at 10:00
-in room 209 of the Schreiber Building unless there is a conflict
-with the <a href="https://www.math.tau.ac.il/~barakw/action/" target="_blank" rel="noopener noreferrer">Action Now Wandering Seminar</a>.
-We will confirm here whether the meeting will take place.
+**24 December 2026 — No meeting:** In place we will at <a href="https://sites.google.com/view/actionnowtau/home" target="_blank" rel="noopener noreferrer">Action Now Wandering Seminar</a>.
 
 <details>
   <summary>Past announcements</summary>
+
+  <p>
+    <strong>17 December 2026: </strong> Thursday, 10:00, in room 209
+  </p> 
 
   <p>
     <strong>10 December 2026: </strong> Thursday, 10:00, in room 209 of the Schreiber Building.
