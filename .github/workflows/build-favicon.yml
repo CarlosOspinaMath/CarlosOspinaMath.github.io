@@ -14,14 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install ImageMagick
+      - name: Install ImageMagick and librsvg
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick librsvg2-bin fonts-noto-color-emoji
 
       - name: Convert SVG to multi-resolution ICO
         run: |
-          convert -background none -density 300 favicon.svg -define icon:auto-resize=48,32,16 favicon.ico
+          rsvg-convert -w 256 -h 256 favicon.svg -o favicon-256.png
+          convert favicon-256.png -define icon:auto-resize=48,32,16 favicon.ico
+          rm favicon-256.png
 
       - name: Commit updated favicon.ico
         run: |
