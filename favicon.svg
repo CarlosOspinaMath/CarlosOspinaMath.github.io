@@ -5,7 +5,7 @@
   <style>
     :root {
       --link: #0b3d91;
-      --bg: #ffffff;
+      --bg: #ffffff; 
       --trajectory-width: 7.5;
     }
 
