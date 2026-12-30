@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-50 -50 100 100">
+  <title>Carlos Ospina — straight-line flow on a regular octagon</title>
+  <defs>
+    <clipPath id="octagon">
+      <path d="M-20.710678 -50 H20.710678 L50 -20.710678 V20.710678 L20.710678 50 H-20.710678 L-50 20.710678 V-20.710678 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#octagon)">
+    <rect x="-50" y="-50" width="100" height="100" fill="#0b3d91"/>
+    <!-- Opposite diagonal sides differ by (50 sqrt(2), -50 sqrt(2)).
+         Three consecutive segments of slope -0.62 in SVG coordinates. -->
+    <path d="M-60 10.329942 L60 -64.070058 M-60 37.2 L60 -37.2 M-60 64.070058 L60 -10.329942" fill="none" stroke="#fff" stroke-width="7.5"/>
+  </g>
+</svg>
