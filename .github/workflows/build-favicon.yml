@@ -1,0 +1,27 @@
+name: Generate favicon.ico from favicon.svg
+
+on:
+  push:
+    paths:
+      - 'favicon.svg'
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Convert SVG to multi-resolution ICO
+        run: |
+          convert -background none -density 300 favicon.svg -define icon:auto-resize=48,32,16 favicon.ico
+
+      - name: Commit updated favicon.ico
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add favicon.ico
+          git diff --staged --quiet || git commit -m "Update favicon.ico from favicon.svg"
+          git push
